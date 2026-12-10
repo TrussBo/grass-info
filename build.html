@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Building It | Grass 3D</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+      <a href="index.html" class="logo">Grass 3D</a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="game.html">The Game</a>
+        <a href="build.html" class="active">Building It</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <main>
+      <h1>Building It</h1>
+      <p class="muted">How Grass 3D came together as a single-file web game.</p>
+
+      <div class="grass-stripe"></div>
+
+      <section>
+        <h2>The approach</h2>
+        <p>The entire game lives in one HTML file. That means the 3D scene, physics feel, controls, menus, scoring, and visual effects are all written together. It makes the project self-contained and easy to open anywhere a browser runs.</p>
+        <p>Key technical pieces include a 3D renderer for the court and ball, input handling for serves and hits, and a simple AI system for the opponent.</p>
+      </section>
+
+      <div class="features-grid">
+        <div class="feature-item">
+          <strong>Single File</strong>
+          Everything in one HTML document
+        </div>
+        <div class="feature-item">
+          <strong>3D Court</strong>
+          Mowed grass, net, and lighting
+        </div>
+        <div class="feature-item">
+          <strong>Controls</strong>
+          Serve, hit, and move
+        </div>
+        <div class="feature-item">
+          <strong>Scoring</strong>
+          Rally-based points
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>Notes on building Grass 3D.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,18 +1,15 @@
-/* style.css - GRASS game-inspired personal site */
-/* Deliberate design choice: Sunset gradient background + coral/gold/green palette to visually match the GRASS backyard volleyball game aesthetic */
+/* style.css - Grass 3D personal site */
+/* Deliberate design choice: Dark earthy theme matching the game's #17110d theme-color, with grass green and gold accents, using CSS Grid for the feature cards */
 
 :root {
-  --sunset-start: #ff7e5f;
-  --sunset-mid: #feb47b;
-  --sunset-end: #6a3093;
-  --coral: #ff6b81;
-  --gold: #ffd93d;
-  --grass: #2ecc71;
-  --grass-dark: #27ae60;
-  --dark: #1a1a2e;
-  --text: #f8f9fa;
-  --muted: #d1d5db;
-  --card: rgba(26, 26, 46, 0.75);
+  --bg: #17110d;
+  --surface: #2a211c;
+  --text: #f5f0e8;
+  --muted: #c4b8a8;
+  --accent: #e8b86d; /* warm gold */
+  --green: #6b8f3c; /* grass */
+  --green-dark: #4a6b2a;
+  --coral: #d46a4c;
 }
 
 * {
@@ -22,16 +19,15 @@
 }
 
 body {
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
-  background: linear-gradient(180deg, var(--sunset-start) 0%, var(--sunset-mid) 40%, var(--sunset-end) 100%);
-  background-attachment: fixed;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
   color: var(--text);
   line-height: 1.65;
   min-height: 100vh;
 }
 
 .container {
-  max-width: 1100px;
+  max-width: 1000px;
   margin: 0 auto;
   padding: 0 1.5rem;
 }
@@ -41,12 +37,11 @@ header {
   justify-content: space-between;
   align-items: center;
   padding: 1.25rem 0;
-  background: rgba(26, 26, 46, 0.85);
-  backdrop-filter: blur(8px);
+  background: #120e0b;
+  border-bottom: 3px solid var(--green);
   position: sticky;
   top: 0;
   z-index: 100;
-  border-bottom: 3px solid var(--coral);
 }
 
 .logo {
@@ -54,172 +49,112 @@ header {
   align-items: center;
   gap: 0.6rem;
   font-weight: 800;
-  font-size: 1.5rem;
-  letter-spacing: 0.5px;
-  color: var(--gold);
+  font-size: 1.6rem;
+  color: var(--accent);
   text-decoration: none;
-  text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+  letter-spacing: 0.5px;
 }
 
 .logo img {
-  height: 42px;
-  width: auto;
-  border-radius: 8px;
-  border: 2px solid var(--gold);
+  height: 40px;
+  border-radius: 6px;
+  border: 2px solid var(--accent);
 }
 
 nav a {
   color: var(--muted);
   text-decoration: none;
-  margin-left: 1.75rem;
+  margin-left: 1.5rem;
   font-weight: 600;
-  transition: color 0.2s;
 }
 
 nav a:hover,
 nav a.active {
-  color: var(--coral);
+  color: var(--accent);
 }
 
 .hero {
   text-align: center;
-  padding: 3rem 0 2rem;
+  padding: 2.5rem 0 1.5rem;
 }
 
 .hero img {
   width: 100%;
-  max-height: 460px;
+  max-height: 440px;
   object-fit: cover;
-  border-radius: 16px;
-  border: 4px solid var(--gold);
-  box-shadow: 0 12px 40px rgba(0,0,0,0.4);
-  margin-bottom: 2rem;
+  border-radius: 12px;
+  border: 4px solid var(--green);
+  margin-bottom: 1.5rem;
 }
 
 h1 {
-  font-size: 3rem;
+  font-size: 2.8rem;
   font-weight: 800;
-  margin-bottom: 1rem;
-  text-shadow: 0 3px 8px rgba(0,0,0,0.5);
-  background: linear-gradient(90deg, var(--gold), var(--coral));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
 }
 
 h2 {
-  font-size: 2.1rem;
-  margin: 2.5rem 0 1rem;
-  color: var(--gold);
-  text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+  font-size: 1.9rem;
+  margin: 2rem 0 0.8rem;
+  color: var(--accent);
 }
 
 h3 {
-  font-size: 1.45rem;
-  margin: 1.5rem 0 0.6rem;
   color: var(--coral);
+  margin-bottom: 0.4rem;
 }
 
-p {
-  margin-bottom: 1.1rem;
-}
+p { margin-bottom: 1rem; }
 
-.muted {
-  color: var(--muted);
-  font-size: 1.1rem;
-}
+.muted { color: var(--muted); }
 
-.card {
-  background: var(--card);
-  backdrop-filter: blur(6px);
-  padding: 1.75rem;
-  border-radius: 14px;
-  border: 1px solid rgba(255, 217, 61, 0.3);
-  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
-}
-
-/* CSS Grid layouts */
-.grid-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.5rem;
-  margin: 1.5rem 0 2rem;
-}
-
-.grid-cards .card {
-  margin: 0;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
+.grass-stripe {
+  height: 10px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--green),
+    var(--green) 18px,
+    var(--green-dark) 18px,
+    var(--green-dark) 36px
+  );
+  border-radius: 5px;
+  margin: 1.5rem 0;
 }
 
 .features-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 1.25rem;
-  margin: 1.5rem 0;
+  margin: 1.5rem 0 2rem;
 }
 
 .feature-item {
-  background: var(--card);
+  background: var(--surface);
   padding: 1.25rem;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 107, 129, 0.4);
+  border-radius: 10px;
+  border: 1px solid rgba(232, 184, 109, 0.3);
   text-align: center;
 }
 
 .feature-item strong {
   display: block;
-  color: var(--gold);
-  margin-bottom: 0.4rem;
-  font-size: 1.1rem;
-}
-
-@media (max-width: 640px) {
-  .grid-cards {
-    grid-template-columns: 1fr;
-  }
-  .features-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.grass-stripe {
-  height: 8px;
-  background: repeating-linear-gradient(
-    90deg,
-    var(--grass),
-    var(--grass) 20px,
-    var(--grass-dark) 20px,
-    var(--grass-dark) 40px
-  );
-  border-radius: 4px;
-  margin: 1.5rem 0;
+  color: var(--accent);
+  margin-bottom: 0.3rem;
 }
 
 footer {
-  margin-top: 4rem;
-  padding: 2.5rem 0;
+  margin-top: 3rem;
+  padding: 2rem 0;
   text-align: center;
   color: var(--muted);
-  background: rgba(26, 26, 46, 0.7);
-  border-top: 3px solid var(--coral);
-  font-size: 0.95rem;
+  background: #120e0b;
+  border-top: 3px solid var(--green);
+  font-size: 0.9rem;
 }
 
 @media (max-width: 640px) {
-  header {
-    flex-direction: column;
-    gap: 0.75rem;
-    padding: 1rem 0;
-  }
-  nav a {
-    margin: 0 0.8rem;
-  }
-  h1 {
-    font-size: 2.2rem;
-  }
-  .hero {
-    padding: 2rem 0 1rem;
-  }
+  header { flex-direction: column; gap: 0.75rem; }
+  nav a { margin: 0 0.75rem; }
+  h1 { font-size: 2.1rem; }
 }
